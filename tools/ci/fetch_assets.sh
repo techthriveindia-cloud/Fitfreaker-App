@@ -10,7 +10,7 @@ cd "$(dirname "$0")/../.."
 mkdir -p assets/brand
 for b64 in tools/ci/brand-b64/*.b64; do
   out="assets/brand/$(basename "$b64" .b64)"
-  [ -f "$out" ] || base64 -d "$b64" > "$out"
+  [ -f "$out" ] || base64 -d < "$b64" > "$out"
 done
 
 python3 - <<'PY'
