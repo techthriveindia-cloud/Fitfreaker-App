@@ -1,0 +1,81 @@
+name: FitFreaker Review (macOS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      screenshots:
+        description: "Capture simulator review screenshots"
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - "lib/**"
+      - "test/**"
+      - "assets/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - ".github/workflows/review.yml"
+      - "tools/ci/**"
+  pull_request:
+    paths:
+      - "lib/**"
+      - "test/**"
+      - "assets/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - ".github/workflows/review.yml"
+      - "tools/ci/**"
+
+concurrency:
+  group: review-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    name: Analyze, test, screenshots
+    runs-on: macos-14
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Versions
+        run: |
+          flutter --version
+          xcodebuild -version
+          grep '^version:' pubspec.yaml
+      - name: Fetch binary assets (not in git yet)
+        run: bash tools/ci/fetch_assets.sh
+      - name: Bootstrap iOS project if absent
+        run: bash tools/ci/bootstrap_ios.sh
+      - name: Pub get
+        run: flutter pub get
+      - name: Analyze (errors fail, infos allowed)
+        run: |
+          set -o pipefail
+          flutter analyze --no-fatal-infos --no-fatal-warnings 2>&1 | tee analyze.log
+      - name: Test
+        run: |
+          set -o pipefail
+          flutter test --timeout 120s 2>&1 | tee test.log
+      - name: Simulator screenshots
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.screenshots }}
+        run: bash tools/ci/screenshots.sh
+      - name: Upload review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fitfreaker-review-${{ github.run_number }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            analyze.log
+            test.log
+            review-screenshots/
