@@ -113,7 +113,7 @@ ButtonStyle _btnStyle({double minHeight = _btnHeight, double fontSize = FFDesign
     FilledButton.styleFrom(
       minimumSize: Size(0, minHeight),
       padding: const EdgeInsets.symmetric(horizontal: FFDesign.pagePadding),
-      overlayColor: ffPressOverlay(WidgetStateProperty.all(FFColors.onAccent)),
+      overlayColor: WidgetStateProperty.all(ffPressOverlay(FFColors.onAccent)),
       textStyle: TextStyle(fontSize: fontSize, fontWeight: FontWeight.w800),
     );
 ButtonStyle _dangerStyle({double minHeight = _btnHeight}) =>
@@ -123,14 +123,14 @@ ButtonStyle _dangerStyle({double minHeight = _btnHeight}) =>
       foregroundColor: FFColors.danger,
       backgroundColor: FFColors.dangerBg.withValues(alpha: 0.4),
       side: const BorderSide(color: FFColors.dangerBorder),
-      overlayColor: ffPressOverlay(WidgetStateProperty.all(FFColors.danger)),
+      overlayColor: WidgetStateProperty.all(ffPressOverlay(FFColors.danger)),
       textStyle: const TextStyle(fontSize: FFDesign.buttonFontSize, fontWeight: FontWeight.w800),
     );
 ButtonStyle _ghostStyle({double minHeight = _btnHeight}) =>
     OutlinedButton.styleFrom(
       minimumSize: Size(0, minHeight),
       padding: const EdgeInsets.symmetric(horizontal: FFDesign.pagePadding),
-      overlayColor: ffPressOverlay(WidgetStateProperty.all(FFColors.text)),
+      overlayColor: WidgetStateProperty.all(ffPressOverlay(FFColors.text)),
       textStyle: const TextStyle(fontSize: FFDesign.buttonFontSize, fontWeight: FontWeight.w800),
     );
 
