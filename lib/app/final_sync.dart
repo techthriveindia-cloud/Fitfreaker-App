@@ -87,7 +87,7 @@ Widget fsBtn(
       backgroundColor: primary ? FFColors.accent : FFColors.surface,
       foregroundColor: primary ? FFColors.onAccent : FFColors.text,
       textStyle: const TextStyle(fontSize: FFDesign.buttonFontSize, fontWeight: FontWeight.w800),
-      overlayColor: ffPressOverlay(primary ? FFColors.onAccent : FFColors.text),
+      overlayColor: primary ? FFColors.onAccent : FFColors.text,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(FFDesign.radiusPill),
         side: primary
