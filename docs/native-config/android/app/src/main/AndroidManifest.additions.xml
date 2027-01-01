@@ -1,0 +1,49 @@
+<!--
+  TEMPLATE — merge into android/app/src/main/AndroidManifest.xml on
+  the Mac (android/ is not in this repo). Do not replace the file.
+
+  Exact alarms: SCHEDULE_EXACT_ALARM (user-grantable in system
+  settings; app falls back to inexact timing until granted).
+  Do NOT declare USE_EXACT_ALARM: Play restricts it to alarm-clock /
+  calendar-core apps and it risks a policy rejection for FitFreaker.
+  SCHEDULE_EXACT_ALARM needs the Play Console exact-alarm declaration
+  (medication/meal/session reminders) at release time.
+-->
+
+<!-- Inside <manifest>, alongside existing permissions: -->
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<uses-permission android:name="android.permission.VIBRATE"/>
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+
+<!-- Inside <application>: scheduled local notifications + boot reschedule -->
+<receiver
+    android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
+    android:exported="false"/>
+<receiver
+    android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"
+    android:exported="false">
+    <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED"/>
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+        <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+        <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+    </intent-filter>
+</receiver>
+<receiver
+    android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver"
+    android:exported="false"/>
+
+<!-- Inside <application>: FCM defaults (channel created by the app) -->
+<meta-data
+    android:name="com.google.firebase.messaging.default_notification_channel_id"
+    android:value="fitfreaker_general"/>
+<meta-data
+    android:name="com.google.firebase.messaging.default_notification_icon"
+    android:resource="@mipmap/ic_launcher"/>
+
+<!-- Inside the MainActivity <activity>: FCM tap routing -->
+<intent-filter>
+    <action android:name="FLUTTER_NOTIFICATION_CLICK"/>
+    <category android:name="android.intent.category.DEFAULT"/>
+</intent-filter>

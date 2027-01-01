@@ -1,0 +1,3 @@
+# Placeholder lanes — fill signing/App Store Connect API key via CI secrets, never commit.
+# lane :beta_android  -> upload_to_play_store(track: 'internal')
+# lane :beta_ios      -> upload_to_testflight

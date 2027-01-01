@@ -1,0 +1,16 @@
+<!--
+  TEMPLATE — merge these keys into ios/Runner/Info.plist on the Mac
+  (ios/ is not in this repo). Do not replace the whole Info.plist.
+  Background Modes capability in Xcode writes UIBackgroundModes too:
+  tick "Remote notifications" and "Background fetch".
+-->
+<key>UIBackgroundModes</key>
+<array>
+	<string>remote-notification</string>
+	<string>fetch</string>
+</array>
+<!-- Keep Firebase method swizzling ON (default) so firebase_messaging
+     receives the APNs token. Only set this if swizzling is disabled,
+     in which case AppDelegate must forward the token manually. -->
+<key>FirebaseAppDelegateProxyEnabled</key>
+<true/>

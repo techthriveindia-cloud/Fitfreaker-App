@@ -1,0 +1,27 @@
+*.env.json
+.env.*.json
+!.env.example.json
+google-services.json
+GoogleService-Info.plist
+*.keystore
+*.jks
+build/
+.dart_tool/
+# Security audit 2027-01-01: never commit secrets / sync bundles
+.env
+.env.*
+!.env.example.json
+*.p8
+*.p12
+*.pem
+*.key
+service-account*.json
+*service_role*
+*.zip
+
+# CI / review output
+review-screenshots/
+phase2-shots/
+test/failures/
+analyze.log
+test.log
