@@ -903,7 +903,7 @@ Widget _lime(
         height < FFDesign.buttonHeight ? FFDesign.buttonHeight : height,
       ),
       padding: const EdgeInsets.symmetric(horizontal: FFDesign.pagePadding),
-      overlayColor: ffPressOverlay(FFColors.onAccent),
+      overlayColor: FFColors.onAccent,
       textStyle: TextStyle(
         fontSize: fontSize < FFDesign.buttonFontSize
             ? FFDesign.buttonFontSize
@@ -930,7 +930,7 @@ Widget _ghost(
         height < FFDesign.buttonHeight ? FFDesign.buttonHeight : height,
       ),
       padding: const EdgeInsets.symmetric(horizontal: FFDesign.pagePadding),
-      overlayColor: ffPressOverlay(FFColors.text),
+      overlayColor: FFColors.text,
       textStyle: const TextStyle(
         fontSize: FFDesign.buttonFontSize,
         fontWeight: FontWeight.w800,
