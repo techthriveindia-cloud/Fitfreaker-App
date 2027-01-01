@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  TEMPLATE — ios/ is not in this repo (it lives on Mahesh's Mac at
+  ~/Documents/FitFreaker-App). Merge into ios/Runner/Runner.entitlements
+  there, or better: Xcode > Runner target > Signing & Capabilities >
+  + Push Notifications (writes this key) and let Xcode manage signing.
+  "development" is correct in the file; the distribution provisioning
+  profile carries aps-environment=production for TestFlight/App Store.
+  Do NOT add time-sensitive / communication entitlements unless the
+  matching capability is enabled on the App ID first, or signing fails.
+-->
+<plist version="1.0">
+<dict>
+	<key>aps-environment</key>
+	<string>development</string>
+</dict>
+</plist>
